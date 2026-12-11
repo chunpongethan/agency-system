@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script src="tracker.js"></script>
+<title>新人销售流程问答特训</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 承瑞金：暖金底 + 深棕字；每个模块一个识别色。单一亮色主题。
+   版式：手机竖屏一屏一卡，桌面居中成手机宽度的栏。 */
+:root{
+  --ground:#F7EEDC; --paper:#FFFBF3; --ink:#3B220F; --muted:#6E5238;
+  --gold:#C9862E; --gold-deep:#8A5200; --line:#E7D5B2;
+  --brown:#5A2E12; --brown-t:#F3E7D8;
+  --ci:#A8261A; --ci-t:#FBEAE4;
+  --med:#2F6B1F; --med-t:#EAF2DC;
+  --goldm:#8A5200; --goldm-t:#FCEFCC;
+  --slate:#4B3F35; --slate-t:#EEE7DE;
+  --orange:#B4470E; --orange-t:#FDE9DA;
+  --red:#7A1F1F; --red-t:#F6E3E1;
+  --teal:#1F5F6B; --teal-t:#E1EFF1; --plum:#6A2C6B; --plum-t:#F3E6F2;
+  --ok:#2F6B1F; --bad:#A8261A;
+  --display:"Noto Serif SC","Songti SC","SimSun",serif;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--ground)}
+@media (min-width:600px){.app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(90,46,18,.12)}}
+[hidden]{display:none!important}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* ---------- 首页 ---------- */
+.home{padding:28px 20px 32px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;justify-content:space-between}
+.brand img{width:88px;height:auto}
+.tag{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold-deep);border:1px solid var(--gold);border-radius:999px;padding:3px 12px}
+.hero{display:flex;flex-direction:column;gap:10px}
+.hero .kicker{font-size:14px;font-weight:700;color:var(--gold-deep);letter-spacing:.2em}
+.hero h1{font-family:var(--display);font-weight:900;font-size:38px;line-height:1.2;color:var(--brown)}
+.hero h1 em{font-style:normal;color:var(--ci)}
+.hero h1 b{color:var(--med)}
+.hero p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.stat strong{display:block;font-size:24px;font-weight:900;color:var(--gold-deep);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+.how{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.how h2{font-size:15px;color:var(--brown)}
+.how ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.vlink{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#5a2a6b,#7a3f86);color:#fff;text-decoration:none;box-shadow:0 6px 18px rgba(90,42,107,.22)}
+.vlink .vi{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:18px}
+.vlink b{display:block;font-size:16px}.vlink span{display:block;font-size:12.5px;opacity:.85;margin-top:2px}.vlink .go{margin-left:auto;font-size:20px;opacity:.8}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:700;font-size:16px;min-height:48px}
+.btn-primary{background:var(--brown);color:#FFE7B8}
+.btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--brown)}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mods{display:flex;flex-direction:column;gap:8px}
+.mods h2{font-size:15px;color:var(--brown);margin-bottom:2px}
+.mod{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:56px}
+.mod .no{flex-shrink:0;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+.mod .nm{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.mod .nm strong{font-size:15px}
+.mod .nm span{font-size:12px;color:var(--muted)}
+.mod .ct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mod .done{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--med);background:var(--med-t);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.mod.is-done{border-color:#B9D3A6}
+.mod.is-done .no{box-shadow:0 0 0 3px var(--med-t)}
+.reset{align-self:center;background:none;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;font-weight:700;padding:8px 18px;min-height:40px}
+.reset.armed{border-color:var(--red);color:var(--red);background:var(--red-t)}
+.donebar{font-size:13px;font-weight:700;color:var(--brown);margin:0 0 4px}
+.chip .tick{margin-left:6px}
+.finish{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--med-t);color:var(--med);border-radius:16px;padding:16px}
+.finish strong{font-size:17px}
+.finish span{font-size:13px;color:var(--ink)}
+.foot{font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- 顶栏 ---------- */
+.bar{position:sticky;top:0;z-index:5;background:var(--ground);display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+.icon-btn{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-btn:active{background:var(--line)}
+.bar .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.chip{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.prog{height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.bar .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- 问答卡 ---------- */
+.stage{flex:1;padding:16px 16px 8px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.qhead{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--accent)}
+.qlabel{font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--accent)}
+.qtext{font-family:var(--display);font-weight:900;font-size:23px;line-height:1.45;color:var(--ink)}
+.reveal{margin:0 18px 18px;border:1.5px dashed var(--accent);background:var(--tint);color:var(--accent);border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.ans{border-top:1px solid var(--line);padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.sec-l{font-size:12px;font-weight:700;letter-spacing:.15em;color:var(--muted);margin-bottom:4px}
+.atext{white-space:pre-line;font-size:16px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys span{font-size:13px;font-weight:700;background:var(--tint);color:var(--accent);border-radius:8px;padding:3px 10px}
+.eg{background:var(--goldm-t);border-radius:14px;padding:12px 14px}
+.eg .sec-l{color:var(--gold-deep)}
+.eg p{margin:0;white-space:pre-line;font-size:14.5px;line-height:1.7;font-variant-numeric:tabular-nums}
+.trap{display:flex;gap:10px;background:#FFF1EC;border:1px solid #F2C9BB;border-radius:14px;padding:12px 14px}
+.trap svg{flex-shrink:0;margin-top:2px}
+.trap p{margin:0;font-size:14.5px;color:#7A1F1F}
+.trap strong{display:block;font-size:12px;letter-spacing:.15em;margin-bottom:2px}
+.hint{text-align:center;font-size:12px;color:var(--muted)}
+
+/* ---------- 底栏 ---------- */
+.nav{position:sticky;bottom:0;background:var(--ground);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+
+/* ---------- 小测 ---------- */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.quiz-top{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;border-top:6px solid var(--accent)}
+.quiz-top h2{font-family:var(--display);font-size:22px;color:var(--ink)}
+.quiz-top p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.qq{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.qq h3{font-size:16px;line-height:1.5}
+.qq h3 span{color:var(--gold-deep);font-variant-numeric:tabular-nums;margin-right:6px}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px;display:flex;gap:10px;align-items:flex-start}
+.opt b{flex-shrink:0;width:22px;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:#EEF6E6}
+.opt.right b{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:#FBEDEA}
+.opt.wrong b{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.expl{font-size:14px;border-radius:10px;padding:10px 12px;background:var(--brown-t)}
+.expl strong{margin-right:4px}
+.score{background:var(--brown);color:#FFE7B8;border-radius:18px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.score strong{font-size:44px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff}
+.score p{margin:0}
+
+/* ---------- 目录抽屉 ---------- */
+.drawer{position:fixed;inset:0;z-index:20;background:rgba(59,34,15,.45);display:flex;justify-content:center}
+.drawer .panel{width:100%;max-width:480px;margin-top:auto;background:var(--ground);border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:85%;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.drawer .ph{display:flex;align-items:center;justify-content:space-between}
+.drawer .ph h2{font-size:17px;color:var(--brown)}
+
+/* ---------- 审阅模式 ---------- */
+.review{padding:16px;display:flex;flex-direction:column;gap:18px}
+.rv-head{display:flex;flex-direction:column;gap:10px}
+.rv-head h1{font-family:var(--display);font-size:24px;color:var(--brown)}
+.rv-head p{margin:0;font-size:14px;color:var(--muted)}
+.rv-mod{display:flex;flex-direction:column;gap:12px}
+.rv-mod > h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.rv-mod > h2 .no{width:30px;height:30px;border-radius:8px;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rv-card .qtext{font-size:19px}
+.rv-quiz{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px}
+.rv-quiz ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.rv-quiz .ok{color:var(--ok);font-weight:700}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;z-index:30}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:360px){.hero h1{font-size:32px}.qtext{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 首页 -->
+  <section class="home" id="v-home" aria-label="首页">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Heritree Wealth Management 承瑞">
+      <span class="tag">内部培训 · 新人版</span>
+    </div>
+    <div class="hero">
+      <div class="kicker">承瑞商学院 · 问答特训</div>
+      <h1>新人<em>销售流程</em><br>问答特训</h1>
+      <p>以分红险为例，七个步骤、两次会面。每张卡是一个真实的销售场景。先自己想答案，再点开参考答案、要点和踩坑提醒。每个模块后有 3 道小测。</p>
+    </div>
+    <a class="vlink" href="https://app.heritree.hk/training/sales-process-video/"><span class="vi">▶</span><span><b>先看视频版 · 5 章约 15 分钟</b><span>配音讲解 + 每章小测，看完再来刷问答</span></span><span class="go">›</span></a>
+    <div class="stats" id="stats"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-start" type="button">开始学习</button>
+      <button class="btn btn-ghost" id="btn-final" type="button">结业测验</button>
+    </div>
+    <div class="mods"><h2>按模块学习</h2><p class="donebar" id="donebar"></p><div class="mods" id="home-mods"></div></div>
+    <button class="btn btn-ghost" id="btn-review" type="button">审阅模式：查看全部问答与答案</button>
+    <button class="reset" id="btn-reset" type="button">重置学习进度</button>
+    <div class="foot">内容取材自《承瑞新人销售流程指南：以分红险为例》及《分红险销售演练剧本：王太案例》。案例海报数字为情景演示，含非保证红利，不是收益承诺；保证及非保证部分、提取条件及汇率以正式计划书为准。公司及持牌信息以合规部确认的书面说明为准。仅供承瑞内部顾问培训使用，不得发给客户。</div>
+  </section>
+
+  <!-- 学习：卡片 / 小测 -->
+  <section id="v-learn" hidden>
+    <div class="bar">
+      <button class="icon-btn" type="button" id="btn-home" aria-label="返回首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      </button>
+      <div class="mid">
+        <span class="chip" id="chip"></span>
+        <div class="prog" role="progressbar" aria-label="学习进度" id="progbar"><i id="prog"></i></div>
+      </div>
+      <span class="count" id="count"></span>
+      <button class="icon-btn" type="button" id="btn-menu" aria-label="打开目录">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="nav">
+      <button class="btn btn-ghost" type="button" id="btn-prev">上一张</button>
+      <button class="btn btn-primary" type="button" id="btn-next">下一张</button>
+    </div>
+  </section>
+
+  <!-- 审阅模式 -->
+  <section id="v-review" hidden>
+    <div class="bar">
+      <button class="icon-btn" type="button" id="btn-home2" aria-label="返回首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="mid"><strong style="font-size:16px;color:var(--brown)">审阅模式</strong></div>
+      <button class="btn btn-ghost" type="button" id="btn-copy" style="min-height:40px;padding:6px 12px;font-size:14px">复制全文</button>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</div>
+
+<!-- 目录 -->
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="drawer-t">
+    <div class="ph"><h2 id="drawer-t">目录</h2>
+      <button class="icon-btn" type="button" id="btn-close" aria-label="关闭目录">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="mods" id="drawer-mods"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* 新人销售流程（以分红险为例）· 问答特训 — 内容数据
+   来源：《承瑞新人销售流程指南：以分红险为例》《分红险销售演练剧本：王太案例》。
+   海报数字为情景演示，含非保证红利，不是收益承诺；保证及非保证部分、提取条件及汇率以正式计划书为准。 */
+
+window.MODULES = [
+  { id: "m0", no: "00", name: "导读", sub: "七步、两次会面、案例海报", color: "brown" },
+  { id: "m1", no: "01", name: "Sell Company", sub: "为什么选承瑞", color: "gold" },
+  { id: "m2", no: "02", name: "Sell Yourself", sub: "为什么选我", color: "ci" },
+  { id: "m3", no: "03", name: "概念销售 OPS", sub: "先卖理念，不卖产品", color: "plum" },
+  { id: "m4", no: "04", name: "Fact Finding", sub: "先了解，再约第二次", color: "teal" },
+  { id: "m5", no: "05", name: "方案讲解", sub: "用海报和计划书讲清分红险", color: "slate" },
+  { id: "m6", no: "06", name: "Trial Closing", sub: "试探客户准备好没有", color: "med" },
+  { id: "m7", no: "07", name: "异议处理", sub: "先听懂，再回应", color: "orange" },
+  { id: "m8", no: "08", name: "合规红线", sub: "不能说的话与自检清单", color: "red" }
+];
+
+window.PRODUCTS = {
+  poster: "案例海报 · 情景演示，含非保证红利，非收益承诺",
+  script: "演练剧本 · 王太案例",
+  co: "公司口径 · 以合规部确认的书面说明为准"
+};
+
+window.CARDS = [
+  /* ---------- 00 导读 ---------- */
+  { m: "m0",
+    q: "一次分红险销售分几步？客户心里依次在想什么？",
+    a: "七步：\n1. Sell Company：这家公司靠得住吗？\n2. Sell Yourself：这个人专业、可信吗？\n3. 概念销售（OPS）：这和我有什么关系？\n4. Fact Finding：你真的了解我吗？\n5. 产品/方案销售：这个方案适合我吗？\n6. Trial Closing：我要不要现在决定？\n7. 异议处理：还有什么让我不放心？",
+    k: ["先买公司", "再买你", "最后买产品"] },
+
+  { m: "m0",
+    q: "为什么要分两次会面，不在第一次就讲方案？",
+    a: "第一次就拿出方案，等于还没了解客户就开药方。分开后：\n· 第一次会面走第一至四步，建立信任、找到需求，约好第二次；\n· 两次之间，按客户资料比较保险公司、查红利实现率、出计划书；\n· 第二次会面走第五至七步，方案用的是客户自己说过的话，说服力强得多。",
+    k: ["第一次：1–4 步", "两次之间：出计划书", "第二次：5–7 步"] },
+
+  { m: "m0",
+    q: "案例海报「给孩子一个外企白领工作」的四个阶段是什么？",
+    a: "一份为 1 岁孩子做的分红险规划，四个阶段对应孩子的一生。",
+    k: ["投入", "工作", "退休", "传承"],
+    eg: "poster",
+    e: "投入阶段：1 岁起，每年 35 万人民币，交 5 年，共 175 万\n工作阶段：23–55 岁，每月领 3 万（每年 36 万）\n退休阶段：56–86 岁，每月领 3.5 万（每年 42 万）；56 岁时账户约 2075 万\n传承阶段：100 岁时账户约 5388 万，可一次性提取或留作传承\n23–86 岁合计领取约 2490 万（36 万×33 年 + 42 万×31 年）",
+    t: "这些都是演示数字，含非保证红利，不是收益承诺。每讲一个大数字都要带上这句。" },
+
+  /* ---------- 01 Sell Company ---------- */
+  { m: "m1",
+    q: "Sell Company 这一步要让客户相信哪两件事？",
+    a: "分红险要持有几十年，客户第一个担心是「几十年后找谁」「钱放得安不安全」。这一步要让客户相信：\n· 承瑞站的位置能给他更多选择；\n· 承瑞说的话可以查证。",
+    k: ["位置带来选择", "说的话可查证"] },
+
+  { m: "m1",
+    q: "客户问：「你们和保险公司的代理人有什么不一样？」",
+    a: "「在一家保险公司，顾问从产品出发找客户，能给的选择只有这一家的产品。家族办公室是先把一个家的情况弄清楚：家庭结构、钱放在哪、孩子多大、将来想怎么安排，再回头决定用保险、传承安排、资产配置，还是暂时都不用。」",
+    k: ["讲位置和选项", "不讲谁更专业", "不贬低同行"],
+    t: "不要说「我们比代理人更专业」。差别在位置和选项，这样讲客户更容易接受。" },
+
+  { m: "m1",
+    q: "介绍承瑞时，哪四件事可以查证？",
+    a: "· 股东背景：母公司是海道教育，正在推进赴美上市的相关进程；\n· 持牌与监管：持牌的是一家香港保险经纪公司和一家香港资产管理公司，分别受保监局和证监会监管，承瑞是它们的股东，方案由持牌主体承接和签署；\n· 资金安全：所有资金都在客户自己名下、在金融机构的账户里，不经过承瑞的账户；\n· 团队：管理层在香港金融行业有十五到二十年经验。",
+    k: ["海道教育", "两家持牌公司", "资金不经承瑞", "15–20 年经验"],
+    eg: "co",
+    e: "客户想核实，可以请合规同事出书面说明。持牌主体的名称和牌照类别，以合规部确认的书面说明为准。",
+    t: "只能说「正在推进」上市，不能说「已上市」。少用「最」「海量」这类字眼。" },
+
+  { m: "m1",
+    q: "客户问：「那你们是不是其实也就是卖保险的？」",
+    a: "不辩解、不贬低保险公司。先用「位置不同、选项不同」回答，再给四件可查证的事：「『站在客户这边』谁都会说，所以我说四件可以查证的事……您想核实的话，我们可以请合规同事出书面说明。」",
+    k: ["不辩解", "讲位置", "给可查证的事实"] },
+
+  { m: "m1",
+    q: "Sell Company 怎样和分红险连起来？",
+    a: "· 选保险公司比选产品更重要：看信用评级、偿付能力、过往红利实现率。承瑞的位置让顾问可以帮客户做这个比较。\n· 海报底部写着「承瑞 · 整体财富管理」：孩子这份规划，可以和家庭的教育金、房产、资产配置一起看。",
+    k: ["帮客户比较保险公司", "整体财富管理"] },
+
+  /* ---------- 02 Sell Yourself ---------- */
+  { m: "m2",
+    q: "新人没有年资和业绩，自我介绍讲什么？",
+    a: "最有力的是一段真实的经历，分四段：\n1. 坦白起点：「我以前确实没找到方向。」\n2. 转折点：通过海道教育接触承瑞，在课上明白「有钱」和「财富」不是一回事。\n3. 自己先做过：拿自家的钱学会了「同样一笔钱，摆放方式不同，十年后可能是两个结果」。\n4. 我想做的事和决心：帮客户把人和事对上，不懂就说「我回去问一下」。",
+    k: ["坦白起点", "转折点", "自己先做过", "我想做的事"] },
+
+  { m: "m2",
+    q: "为什么「我以前没找到方向」这句话有用？",
+    a: "不回避过去，反而让客户觉得你诚实。很多叔叔阿姨家里也有这样的孩子，这句话容易引起共鸣。它还能直接引出海报的理念：给孩子一份稳定的收入，让他可以慢慢找到愿意认真做的事，自然过渡到第三步的 OPS 故事。",
+    k: ["显得诚实", "引起共鸣", "过渡到 OPS"] },
+
+  { m: "m2",
+    q: "讲自家买房的经历时，要注意什么？",
+    a: "· 经历要真实，不夸大；\n· 这是个人经历，不能说成给客户的投资建议，「各家情况不一样」这句要保留；\n· 家庭财务细节讲到什么程度，先和家人商量好，不想公开的数字可以说「一千多万」等概数。",
+    k: ["真实", "不是投资建议", "可用概数"],
+    t: "少讲自己有多厉害，多讲你能为客户做什么。" },
+
+  { m: "m2",
+    q: "客户问：「你这么年轻，入行才多久？」",
+    a: "坦白入行时间；讲自己家的实践和「不懂就去问」的承诺；再提管理层的年资和团队支持：「我入行时间不长，所以我跟您约定一件事：我懂的讲清楚，不懂的我去把懂的人请来，不会为了面子给您一个不准的答案。」",
+    k: ["坦白", "承诺", "团队支持"],
+    eg: "script",
+    e: "变化卡 2：客户在第二步问「你这么年轻，入行才多久？」" },
+
+  { m: "m2",
+    q: "Sell Yourself 和分红险有什么关系？",
+    a: "· 「同样一笔钱，摆放方式不同，结果不同」正是分红险的核心道理：早放、长放、按阶段领取。\n· 「每年保单周年带着红利报告来过一遍」是分红险客户最需要的长期承诺。",
+    k: ["摆放方式", "长期服务承诺"] },
+
+  /* ---------- 03 概念销售 OPS ---------- */
+  { m: "m3",
+    q: "OPS 是什么？为什么用它？",
+    a: "OPS = Other People's Story，别人的故事。用别人的真实经历带出理念，客户听故事时不设防，比直接讲道理更容易接受。这一步只卖理念，不提产品名，也不报数字。",
+    k: ["别人的故事", "客户不设防", "不提产品"] },
+
+  { m: "m3",
+    q: "海报背后的核心理念是什么？",
+    a: "海报没有说「买保险」，而是说「给孩子一个外企白领工作」：把一笔钱，换成孩子一生都听得懂的东西，每月一份「不会失业的工资」。\n背后三个理念：\n· 时间是最大的杠杆：越早放进去，滚的时间越长；\n· 给孩子现金流，而不只是一笔钱：一次给一大笔可能被花掉，每月一笔更稳；\n· 一份规划管三代：用不完的部分可以留给下一代。",
+    k: ["不会失业的工资", "时间杠杆", "现金流", "管三代"] },
+
+  { m: "m3",
+    q: "OPS 的三段结构是什么？",
+    a: "1. 讲故事：一个和客户处境相似的人，遇到了什么问题；\n2. 点出理念：从故事里提炼出一句话的道理；\n3. 抛问题给客户：「您怎么看？」让客户自己说出认同。",
+    k: ["讲故事", "点理念", "问您怎么看"],
+    eg: "script",
+    e: "张先生做外贸，女儿刚满 1 岁。他最怕的不是自己赚不到钱，而是女儿长大以后工作不顺心，又不好意思开口问家里要钱。所以他想让女儿从工作那天起，每个月多一份稳定收入。「这份规划，等于给女儿买了一辈子的底气。」" },
+
+  { m: "m3",
+    q: "讲完故事后，为什么一定要问「您怎么看」？",
+    a: "客户的真正担心，往往这时才说出来。在演练剧本里，王太听完张先生的故事后才说：「我先生是开厂的，生意有好有坏，我就想给儿子留一份不受生意影响的钱。」这句话是后面整个方案的出发点。",
+    k: ["引出真正担心", "方案的出发点"] },
+
+  { m: "m3",
+    q: "我没有真实的客户故事，可以编一个吗？",
+    a: "不可以。故事要真实、去掉可识别的客户信息；没有真实故事，就说「很多家长和我聊过……」，不要编造人物和数字。故事里每出现一个数字，都要带上「演示」「非保证」的说明。",
+    k: ["真实", "去识别", "不编造"],
+    t: "这一步不要拿出海报和计划书。客户点头说「这个想法不错」，才进入下一步。" },
+
+  { m: "m3",
+    q: "客户说：「我觉得留一套房给孩子就够了。」",
+    a: "先认同房产的价值，再问：「房子能每月给他多少现金流？」可以用自己家买房的故事讲「摆放方式」：同样一笔钱，摆法不同，结果不同。",
+    k: ["认同房产", "问现金流", "讲摆放方式"],
+    eg: "script",
+    e: "变化卡 3：客户在第三步说「我觉得留一套房给孩子就够了」。" },
+
+  /* ---------- 04 Fact Finding ---------- */
+  { m: "m4",
+    q: "Fact Finding 要问哪七类信息？",
+    a: "· 家庭：孩子年龄、几个孩子、谁做投保人；\n· 收入与资产：家庭年收入、流动资产、现有保单；\n· 缴费能力：能否稳定缴满全部年期；\n· 资金用途：教育金、工作收入、退休、传承；\n· 持有时间：能否长期不动这笔钱；\n· 风险态度：对非保证部分的接受程度；\n· 货币：资金来源、将来在哪里用钱。",
+    k: ["客观事实", "客户想法"],
+    t: "这些信息也要写进保险公司的财务需要分析（FNA）和风险承受能力问卷，所以要问全、问准。" },
+
+  { m: "m4",
+    q: "怎样问客户的资产，才不冒犯？",
+    a: "问比例、不问绝对数：「这笔钱大概占家里可投资资产的多少？一成、两成？」问缴费，问压力：「未来 5 年每年拿出这笔钱，会有压力吗？您觉得多少比较舒服？」",
+    k: ["问比例", "问压力"] },
+
+  { m: "m4",
+    q: "客户说：「资产这个不方便说。」",
+    a: "尊重；改问比例和「缴费会不会有压力」；并说明这些资料也是投保必须填写的财务需要分析，是为了确认方案适合他。",
+    k: ["尊重", "改问比例", "说明是 FNA 需要"],
+    eg: "script",
+    e: "变化卡 4：客户在第四步拒绝透露资产。" },
+
+  { m: "m4",
+    q: "Fact Finding 里哪两件事一定要确认？",
+    a: "· 这笔钱十年以上可以不动；\n· 家里另外有应急的钱。\n分红险前期退保会有损失，所以每次都要确认缴费不影响家庭正常生活和应急资金。这是适当性的底线。",
+    k: ["长期不动", "另有应急金", "适当性底线"] },
+
+  { m: "m4",
+    q: "海报怎样用来做提问工具？",
+    a: "四个阶段变成四个问题：\n· 投入：「每年 35 万、连续 5 年，这个金额对您家合适吗？」\n· 工作：「孩子工作后每月多 3 万，您觉得够吗？」\n· 退休：「您希望孩子退休后也有一份收入吗？」\n· 传承：「剩下的钱，您更希望孩子一次性用，还是再传给孙辈？」",
+    k: ["多问少说", "让客户说出需求"] },
+
+  { m: "m4",
+    q: "第一次会面怎样收尾？",
+    a: "Fact Finding 做完就到此为止，不在当场出方案。收尾三件事：\n1. 复述重点：用客户自己的话总结，让他确认「对，就是这样」；\n2. 说明下一步：你会比较保险公司，出一份专属计划书；\n3. 约定时间：用二选一约第二次见面，并请关键决策人一起来。\n约定后当天发信息确认时间、地点和参与人。",
+    k: ["复述", "说明下一步", "二选一约时间", "请决策人"],
+    eg: "script",
+    e: "「下周三下午或者周六上午，您哪个时间方便？这件事王先生最好也一起来看。」" },
+
+  { m: "m4",
+    q: "客户说：「你直接把计划书发我微信就行。」",
+    a: "说明计划书有保证和非保证部分，需要当面讲清楚才公平；给二选一的时间，或提议视频会议。如果客户就是不愿意约，多半是前三步的信任或理念还没建立好，不要硬约，可以先发一份理念资料，过几天再跟进。",
+    k: ["当面讲清才公平", "二选一", "不硬约"] },
+
+  /* ---------- 05 方案讲解 ---------- */
+  { m: "m5",
+    q: "第二次会面一开场先做什么？",
+    a: "不是拿出计划书，而是用两分钟回顾上次的 Fact Finding，并问：「这段时间情况有没有变化？」这样方案一出来，客户就知道是为他做的。客户要求「直接说方案」，就缩短回顾，但不跳过这一问。",
+    k: ["回顾上次", "确认有没有变化"] },
+
+  { m: "m5",
+    q: "怎样用一分钟讲懂分红险？",
+    a: "· 保单价值 = 保证部分 + 非保证红利。保证部分写在合同里；红利取决于保险公司的投资表现，可能比演示多，也可能少。\n· 从保单里定期提取，是从账户价值里拿钱。提取越多，账户剩余越少，将来的红利基数也越小。\n· 保险公司每年公布红利实现率，可以参考这家公司过往兑现得怎样。",
+    k: ["保证 + 非保证", "提取来自账户", "红利实现率"] },
+
+  { m: "m5",
+    q: "按海报四个阶段讲方案时，每个阶段「必须同时讲」什么？",
+    a: "· 投入阶段：前期退保会有损失，这笔钱要能长期不动；\n· 工作阶段：提取金额是否持续，取决于非保证红利表现；\n· 退休阶段：2075 万是演示数字，包含非保证部分；\n· 传承阶段：同上，并讲清可如何更改受保人、指定受益人，以计划书条款为准。",
+    k: ["退保损失", "取决于红利", "演示数字"],
+    t: "只讲大数字、不讲保证部分，是最常见的违规。" },
+
+  { m: "m5",
+    q: "王先生问：「这些数字里，哪些是写进合同的？」",
+    a: "「问得很关键。（翻开计划书）这一栏是保证现金价值，写在合同里；这一栏是非保证红利。刚才的每月 3 万、5388 万，都包含非保证部分。海报是人民币演示，实际保单货币、汇率和提取条件都以计划书为准。」",
+    k: ["在计划书上指出", "不能只口头说"] },
+
+  { m: "m5",
+    q: "海报和计划书分别是什么角色？",
+    a: "海报只是开场工具，正式讲解必须用保险公司出具的计划书。要根据第四步的资料调整方案：预算、领取年龄、金额都可以改，不要硬套海报的 35 万。",
+    k: ["海报开场", "计划书讲解", "按客户调整"],
+    t: "海报以人民币演示，实际保单货币（常见为美元或港元）、汇率及提取条件以计划书为准，要讲清汇率风险。" },
+
+  { m: "m5",
+    q: "客户说：「每年 35 万太多，只能 20 万。」",
+    a: "不硬推；说明投入降低，领取也会相应降低；约定重新出计划书，不在现场估算数字。",
+    k: ["不硬推", "重新出计划书", "不现场估算"] },
+
+  { m: "m5",
+    q: "客户说：「年化收益是多少？直接告诉我一个数。」",
+    a: "不自己算「年化」；只用计划书上的数字，分开讲保证部分和非保证部分。",
+    k: ["不自算年化", "只用计划书数字"] },
+
+  /* ---------- 06 Trial Closing ---------- */
+  { m: "m6",
+    q: "Trial Closing 是逼单吗？",
+    a: "不是。试探促成是用小问题测试客户的决定走到了哪一步。客户回答得顺，就往前推；客户犹豫，说明还有顾虑没说出来，就转入第七步。讲完方案后可以随时试探，不必等全部讲完。",
+    k: ["测温度", "不是逼单"] },
+
+  { m: "m6",
+    q: "常见的购买信号有哪些？",
+    a: "· 开始问细节：「中途要用钱怎么办？」「受益人可以写谁？」\n· 开始算账：「那每年 35 万是什么时候交？」\n· 开始讨论家人：「投保人写谁比较好？」",
+    k: ["问细节", "算账", "讨论家人"] },
+
+  { m: "m6",
+    q: "三种试探方法是什么？",
+    a: "· 二选一：给两个都等于「做」的选项，「保单货币您倾向美元还是港元？」\n· 小决定：先让客户定一个小细节，「投保人写您还是写先生？」\n· 假设成交：假设已经决定，讨论下一步，「如果方案定了，您看下个月来香港签单方便吗？」",
+    k: ["二选一", "小决定", "假设成交"] },
+
+  { m: "m6",
+    q: "问完「35 万、交 5 年这个节奏合适吗？」，客户三种回答怎么接？",
+    a: "· 客户说「合适」：进入投保安排；\n· 客户说「要调」：回到第五步改方案；\n· 客户说「再想想」：进入第七步，问清顾虑。",
+    k: ["合适 → 投保", "要调 → 改方案", "再想想 → 异议处理"] },
+
+  { m: "m6",
+    q: "试探时有哪些不能做的？",
+    a: "· 试探一次没回应，不要连续追问，先回到客户关心的问题；\n· 不能用「名额有限」「下个月就停售」等制造紧迫感，除非是保险公司正式公布的事实。",
+    k: ["不连续追问", "不制造紧迫感"] },
+
+  /* ---------- 07 异议处理 ---------- */
+  { m: "m7",
+    q: "处理异议的五步是什么？",
+    a: "1. 听完：不打断，让客户把话说完；\n2. 认同感受：「您这个担心很正常，很多家长都问过。」认同的是感受，不是认同他的结论；\n3. 澄清问题：「您主要担心的是……对吗？」\n4. 回应：用事实、计划书、条款回应，不夸大；\n5. 确认：「这样解释，您是不是放心一些了？」确认后再回到第六步试探。",
+    k: ["听完", "认同感受", "澄清", "回应", "确认"] },
+
+  { m: "m7",
+    q: "客户说：「分红又不保证，这些数字是不是画饼？」",
+    a: "「您问得很对，分红确实是不保证的。我们看计划书这一栏，这是保证现金价值，是写在合同里的；旁边这一栏是非保证红利，会随保险公司投资表现变化。这家公司每年都会公布红利实现率，我们一起看一下过去几年的数字。您看完之后，觉得能接受这个波动吗？」",
+    k: ["承认不保证", "指出保证部分", "看红利实现率"],
+    t: "不能说「红利一定达到」。过去不代表将来，但可以看出过往兑现得怎样。" },
+
+  { m: "m7",
+    q: "王先生问：「钱锁这么久，万一厂里急用钱怎么办？」",
+    a: "如实说明前期退保会有损失，这笔钱不能拿来周转；再用客户第一次说过的话回应：家里另有应急金，这 175 万只占可投资资产的一成多，就是为了不影响厂里；计划书里也有提取和保单贷款的安排，条件当面指出来。王太想要的，正是一份不受生意影响的钱。",
+    k: ["如实讲退保损失", "回扣客户的话", "提取和保单贷款"] },
+
+  { m: "m7",
+    q: "客户说：「100 岁才有 5388 万，太远了，还有通胀。」",
+    a: "把重点拉回 23 岁起每月领取的现金流：孩子工作第一天就用得上。传承是额外的一层，不是主要卖点。",
+    k: ["拉回现金流", "传承是额外一层"] },
+
+  { m: "m7",
+    q: "客户说：「我自己存银行、买理财也一样。」",
+    a: "不贬低其他产品；说明分红险的特点是长期、可规划的现金流和传承安排，适合放长期资金，和短期理财的用途不同。",
+    k: ["不贬低", "讲用途不同"] },
+
+  { m: "m7",
+    q: "客户问：「香港保险公司会不会倒闭？」",
+    a: "香港保险公司受保险业监管局监管，有偿付能力要求；承瑞帮客户比较保险公司的评级和财务实力；具体数据以最新公开资料为准。",
+    k: ["保监局监管", "偿付能力", "帮客户比较"],
+    t: "不说「绝对不会倒」。" },
+
+  { m: "m7",
+    q: "客户说：「我回去跟先生商量一下。」",
+    a: "尊重；问「您觉得他最可能关心哪一点？」；约一次三方见面，由你当面讲解。如果是两位一起说「回去再想想」，就问「两位最想再想的是哪一点？」，约好下次联系的时间，不纠缠。",
+    k: ["尊重", "问关心哪一点", "约三方见面"] },
+
+  { m: "m7",
+    q: "客户问：「这个在内地要不要交税？会不会被查？」",
+    a: "不给税务意见，建议客户咨询专业税务师（可参考 CRS 课程）。不能说「内地查不到」。回答不了的问题，说「我确认后回复您」，不要临场编答案。",
+    k: ["不给税务意见", "咨询税务师"] },
+
+  /* ---------- 08 合规红线 ---------- */
+  { m: "m8",
+    q: "哪些话不能说？应该怎么说？",
+    a: "· 「保证每月领 3 万」「100 岁一定有 5388 万」→「演示下可以每月提取 3 万，包含非保证红利，实际以保险公司派发为准。」\n· 「和定期存款一样安全」「保本保息」→「这是一份长期人寿保险，前期退保会有损失。」\n· 「年化收益率 X%」→ 只用计划书上的数字，说明保证与非保证部分。\n· 「香港保单不用交税、内地查不到」→「税务问题请咨询专业税务师，我不提供税务意见。」\n· 「这是承瑞的产品」→「这是某某保险公司的计划，承瑞帮您比较和规划。」",
+    k: ["不说保证", "不说保本", "不自算年化", "不给税务承诺"] },
+
+  { m: "m8",
+    q: "签单时必须做到哪些事？",
+    a: "· 只在香港签单，不在内地销售或签署任何投保文件；签单时客户本人在场；\n· 完成财务需要分析（FNA）、风险承受能力问卷及重要资料声明，客户逐页理解后签名；\n· 告知客户冷静期权利，具体天数与计算方式以保单文件和保险公司通知为准。",
+    k: ["只在香港签", "FNA 与问卷", "冷静期"] },
+
+  { m: "m8",
+    q: "使用海报时有什么规矩？",
+    a: "保留底部声明：「情景演示，非收益承诺；保证及非保证部分、提取条件及汇率须以正式计划书为准。」不得裁掉声明，也不得改动数字。",
+    k: ["保留声明", "不改数字"] },
+
+  { m: "m8",
+    q: "见客户前，要做哪六项自检？",
+    a: "1. 能用两分钟讲清「为什么选承瑞」和「为什么选我」；\n2. 准备了一个真实、已去标识的 OPS 故事；\n3. 已完成 Fact Finding，确认缴费不影响客户生活和应急资金；\n4. 带了按客户情况出具的计划书，不只是海报；\n5. 能指出计划书里的保证和非保证部分，并查好该保险公司的红利实现率；\n6. 准备好至少三个试探问题和七个常见异议的回应。",
+    k: ["公司和自己", "OPS 故事", "Fact Finding", "计划书", "红利实现率", "试探与异议"] },
+
+  { m: "m8",
+    q: "演练时说了一句红线话，会怎样？",
+    a: "教练当场叫停。评分表满分 100 分，80 分及以上为通过；任何一句合规红线话（保证收益、和存款一样、自算年化、税务承诺等）直接判不通过，重新演练。",
+    k: ["当场叫停", "直接不通过"] },
+
+  { m: "m8",
+    q: "这个 H5 可以发给客户看吗？",
+    a: "不可以。这是承瑞内部顾问培训材料，仅供内部使用。向客户讲方案时，用保险公司出具的正式计划书。",
+    k: ["仅限内部"] }
+];
+
+window.QUIZ = {
+  m1: [
+    { q: "Sell Company 时，承瑞和单一保险公司的差别应该怎么讲？",
+      o: ["我们比代理人更专业", "位置和选项不同：先了解家庭，再决定用什么工具", "我们的产品收益更高", "保险公司都不可靠"], a: 1,
+      x: "讲位置和选项，不讲谁更专业，也不贬低同行。" },
+    { q: "介绍母公司海道教育时，正确的说法是？",
+      o: ["已在美国上市", "正在推进赴美上市的相关进程", "上市已获批", "不能提母公司"], a: 1,
+      x: "只能说「正在推进」，不能说「已上市」。" },
+    { q: "客户的资金放在哪里？",
+      o: ["承瑞的账户", "客户自己名下、在金融机构的账户里，不经过承瑞", "顾问个人账户", "海道教育的账户"], a: 1,
+      x: "分红险保费直接交给保险公司。" }
+  ],
+  m2: [
+    { q: "新人自我介绍最有力的是？",
+      o: ["夸大自己的业绩", "一段真实的经历", "背诵公司简介", "直接介绍产品"], a: 1,
+      x: "坦白起点、转折点、自己先做过、我想做的事。" },
+    { q: "讲自家买房的经历时，必须保留哪句话？",
+      o: ["您也应该这么做", "各家情况不一样", "保证十年翻倍", "这是最好的做法"], a: 1,
+      x: "个人经历不能说成给客户的投资建议。" },
+    { q: "遇到不懂的问题，正确的做法是？",
+      o: ["先随便答一个", "说「这个我回去问一下」，确认后回复", "转移话题", "说这不重要"], a: 1,
+      x: "不为面子给客户不准的答案。" }
+  ],
+  m3: [
+    { q: "OPS 指的是？",
+      o: ["产品说明书", "Other People's Story，别人的故事", "保单期权", "办公流程"], a: 1,
+      x: "客户听故事时不设防，比直接讲道理更容易接受。" },
+    { q: "概念销售这一步应该？",
+      o: ["拿出海报和计划书", "只卖理念，不提产品名、不报数字", "先报收益率", "直接试探成交"], a: 1,
+      x: "客户认同理念之后，数字才有说服力。" },
+    { q: "没有真实的客户故事时，应该？",
+      o: ["编一个张先生的故事", "说「很多家长和我聊过……」，不编造人物和数字", "跳过这一步", "讲别家公司的案例"], a: 1,
+      x: "故事要真实、去掉可识别信息。" }
+  ],
+  m4: [
+    { q: "了解资产时，比较好的问法是？",
+      o: ["您家有多少钱？", "这笔钱大概占可投资资产几成？", "您能买多少？", "不用问资产"], a: 1,
+      x: "问比例、不问绝对数。" },
+    { q: "以下哪项是适当性的底线？",
+      o: ["客户越有钱越好", "确认缴费不影响生活和应急资金", "先签单再补问", "只问孩子年龄"], a: 1,
+      x: "分红险前期退保会有损失，必须是长期闲置资金。" },
+    { q: "第一次会面结束时，应该？",
+      o: ["当场出方案", "复述重点、二选一约第二次、请决策人到场", "让客户有空再联系", "把计划书发微信"], a: 1,
+      x: "当天发信息确认时间、地点和参与人。" }
+  ],
+  m5: [
+    { q: "保单价值由什么组成？",
+      o: ["只有保证部分", "保证部分 + 非保证红利", "只有红利", "本金 + 固定利息"], a: 1,
+      x: "红利取决于保险公司的投资表现，可能比演示多，也可能少。" },
+    { q: "最常见的违规是？",
+      o: ["讲得太慢", "只讲大数字、不讲保证部分", "用计划书讲解", "回顾客户需求"], a: 1,
+      x: "每个大数字都要配一句「这是演示，包含非保证红利」。" },
+    { q: "客户说每年只能拿 20 万，应该？",
+      o: ["坚持 35 万", "说明投入降低领取也降低，约定重新出计划书", "现场估算新数字", "放弃这个客户"], a: 1,
+      x: "不硬推，不现场估算数字。" }
+  ],
+  m6: [
+    { q: "以下哪个是购买信号？",
+      o: ["客户看手机", "客户问「投保人写谁比较好？」", "客户说今天只是了解", "客户沉默"], a: 1,
+      x: "问细节、算账、讨论家人，都是购买信号。" },
+    { q: "「保单货币您倾向美元还是港元？」属于哪种试探？",
+      o: ["假设成交", "二选一", "制造紧迫感", "异议处理"], a: 1,
+      x: "两个选项都等于「做」。" },
+    { q: "以下哪种做法可以？",
+      o: ["说「名额有限」", "一次没回应就连续追问", "客户说「要调」就回到第五步改方案", "说「下个月就停售」"], a: 2,
+      x: "试探是测温度，不是逼单。" }
+  ],
+  m7: [
+    { q: "异议处理五步的正确顺序是？",
+      o: ["回应 → 听完 → 确认", "听完 → 认同感受 → 澄清 → 回应 → 确认", "澄清 → 辩论 → 促成", "认同结论 → 回应"], a: 1,
+      x: "认同的是感受，不是客户的结论。" },
+    { q: "客户说「分红都是画饼」，应该？",
+      o: ["保证红利一定达到", "承认不保证，指出保证部分并看红利实现率", "说别家才是画饼", "说和存款一样安全"], a: 1,
+      x: "用事实回应，不夸大。" },
+    { q: "客户问内地税务问题，应该？",
+      o: ["说内地查不到", "不给税务意见，建议咨询专业税务师", "说不用交税", "自己估算税额"], a: 1,
+      x: "回答不了的问题，说「我确认后回复您」。" }
+  ],
+  m8: [
+    { q: "以下哪句话可以说？",
+      o: ["保证每月领 3 万", "演示下可以每月提取 3 万，包含非保证红利", "和定期存款一样安全", "年化收益 6%"], a: 1,
+      x: "实际以保险公司派发为准。" },
+    { q: "投保文件应该在哪里签？",
+      o: ["内地茶室", "只在香港签，客户本人在场", "寄到客户家签", "微信电子签"], a: 1,
+      x: "不在内地销售或签署任何投保文件。" },
+    { q: "使用海报时，可以？",
+      o: ["裁掉底部声明", "改成客户的预算数字", "保留声明，不改数字", "去掉「演示」字样"], a: 2,
+      x: "正式讲解必须用保险公司计划书。" }
+  ]
+};
+
+</script>
+<script>
+(function(){
+  var M = window.MODULES, C = window.CARDS, Q = window.QUIZ, P = window.PRODUCTS;
+  var colorOf = {brown:["--brown","--brown-t"],ci:["--ci","--ci-t"],med:["--med","--med-t"],gold:["--goldm","--goldm-t"],slate:["--slate","--slate-t"],orange:["--orange","--orange-t"],red:["--red","--red-t"],teal:["--teal","--teal-t"],plum:["--plum","--plum-t"]};
+  function mod(id){ for(var i=0;i<M.length;i++) if(M[i].id===id) return M[i]; }
+  function acc(m){ return "var("+colorOf[m.color][0]+")"; }
+  function tint(m){ return "var("+colorOf[m.color][1]+")"; }
+  function el(tag, attrs, kids){
+    var e=document.createElement(tag);
+    if(attrs) for(var k in attrs){ if(k==="text") e.textContent=attrs[k]; else if(k==="style") e.setAttribute("style",attrs[k]); else e.setAttribute(k,attrs[k]); }
+    (kids||[]).forEach(function(c){ if(c) e.appendChild(c); });
+    return e;
+  }
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* 学习流程：每个模块的卡片 → 模块小测 */
+  var FLOW = [];
+  M.forEach(function(m){
+    C.forEach(function(c,i){ if(c.m===m.id) FLOW.push({t:"card",i:i,m:m.id}); });
+    if(Q[m.id]) FLOW.push({t:"quiz",m:m.id});
+  });
+  var KEY="ht-sales-pos", pos = 0, seen = {};
+  try{ var s=parseInt(localStorage.getItem(KEY),10); if(s>=0 && s<FLOW.length) pos=s; }catch(e){}
+  var DKEY=KEY+"-done", done={};
+  try{ done=JSON.parse(localStorage.getItem(DKEY)||"{}")||{}; }catch(e){ done={}; }
+  function markDone(mid){ if(done[mid]) return; done[mid]=true; if(window.HTQA) HTQA.log("finish",mod(mid)); try{ localStorage.setItem(DKEY, JSON.stringify(done)); }catch(e){} refreshLists(); toast("✓ "+mod(mid).name+" 已完成"); }
+  function save(){ try{ localStorage.setItem(KEY, String(pos)); }catch(e){} }
+
+  /* ---------- 首页 ---------- */
+  var nQuiz = 0; for(var k in Q) nQuiz++;
+  [[M.length-1,"个模块"],[C.length,"张问答卡"],[nQuiz,"组小测"]].forEach(function(s){
+    $("stats").appendChild(el("div",{class:"stat"},[el("strong",{text:String(s[0])}),el("span",{text:s[1]})]));
+  });
+  function modList(container, onPick){
+    container.innerHTML="";
+    M.forEach(function(m){
+      var n=C.filter(function(c){return c.m===m.id;}).length;
+      var b=el("button",{class:"mod"+(done[m.id]?" is-done":""),type:"button"},[
+        el("span",{class:"no",style:"background:"+acc(m),text:m.no}),
+        el("span",{class:"nm"},[el("strong",{text:m.name}),el("span",{text:m.sub})]),
+        done[m.id] ? el("span",{class:"done",text:"✓ 已完成"}) : el("span",{class:"ct",text:n+" 张"+(Q[m.id]?" · 小测":"")})
+      ]);
+      b.addEventListener("click",function(){ onPick(m.id); });
+      container.appendChild(b);
+    });
+  }
+  function refreshLists(){
+    modList($("home-mods"), startAt);
+    modList($("drawer-mods"), function(mid){ closeDrawer(); startAt(mid); });
+    var k=0; M.forEach(function(m){ if(done[m.id]) k++; });
+    $("donebar").textContent = k ? ("已完成 "+k+" / "+M.length+" 个模块"+(k===M.length?"，可以挑战结业测验":"")) : "";
+  }
+  function startAt(mid){
+    for(var i=0;i<FLOW.length;i++) if(FLOW[i].m===mid){ pos=i; break; }
+    show("learn");
+  }
+  refreshLists();
+  updStart();
+
+  /* ---------- 重置进度：点两次确认 ---------- */
+  var resetTimer=null;
+  $("btn-reset").addEventListener("click",function(){
+    var b=$("btn-reset");
+    if(!b.classList.contains("armed")){
+      b.classList.add("armed"); b.textContent="再点一次，清除全部进度";
+      resetTimer=setTimeout(function(){ b.classList.remove("armed"); b.textContent="重置学习进度"; },4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    done={}; seen={}; pos=0;
+    try{ localStorage.removeItem(DKEY); localStorage.removeItem(KEY); }catch(e){}
+    b.classList.remove("armed"); b.textContent="重置学习进度";
+    refreshLists(); updStart(); toast("已重置，可以从头开始");
+  });
+
+  /* ---------- 视图切换 ---------- */
+  function show(v){
+    $("v-home").hidden = v!=="home";
+    $("v-learn").hidden = v!=="learn" && v!=="final";
+    $("v-review").hidden = v!=="review";
+    if(v==="learn") render();
+    if(v==="final") renderFinal();
+    if(v==="review"){ renderReview(); if(location.hash!=="#review") history.replaceState(null,"","#review"); }
+    else if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+    window.scrollTo(0,0);
+  }
+  $("btn-start").addEventListener("click",function(){ show("learn"); });
+  $("btn-final").addEventListener("click",function(){ show("final"); });
+  $("btn-review").addEventListener("click",function(){ show("review"); });
+  $("btn-home").addEventListener("click",function(){ show("home"); });
+  $("btn-home2").addEventListener("click",function(){ show("home"); });
+
+  /* ---------- 卡片 ---------- */
+  function trapBox(text){
+    return el("div",{class:"trap"},[
+      (function(){ var s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("width","20");s.setAttribute("height","20");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.innerHTML='<path d="M12 3l10 18H2z" fill="none" stroke="#A8261A" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18h.01" stroke="#A8261A" stroke-width="2" stroke-linecap="round"/>';return s;})(),
+      el("p",{},[el("strong",{text:"踩坑提醒"}),document.createTextNode(text)])
+    ]);
+  }
+  function answerBlock(c){
+    var box=el("div",{class:"ans"},[
+      el("div",{},[el("div",{class:"sec-l",text:"参考答案"}),el("div",{class:"atext",text:c.a})]),
+      c.k? el("div",{},[el("div",{class:"sec-l",text:"要点"}),el("div",{class:"keys"},c.k.map(function(x){return el("span",{text:x});}))]) : null,
+      c.e? el("div",{class:"eg"},[el("div",{class:"sec-l",text:P[c.eg]}),el("p",{text:c.e})]) : null,
+      c.t? trapBox(c.t) : null
+    ]);
+    return box;
+  }
+  function cardEl(c, open){
+    var m=mod(c.m);
+    var card=el("article",{class:"qcard",style:"--accent:"+acc(m)+";--tint:"+tint(m)},[
+      el("div",{class:"qhead"},[el("div",{class:"qlabel",text:"场景"}),el("h2",{class:"qtext",text:c.q})])
+    ]);
+    var ans=answerBlock(c); ans.id="ans-"+C.indexOf(c);
+    if(open){ card.appendChild(ans); return card; }
+    var btn=el("button",{class:"reveal",type:"button","aria-expanded":"false","aria-controls":ans.id,text:"先想一想，再点这里看参考答案"});
+    ans.hidden=true;
+    btn.addEventListener("click",function(){ ans.hidden=false; btn.hidden=true; btn.setAttribute("aria-expanded","true"); seen[C.indexOf(c)]=true; });
+    card.appendChild(btn); card.appendChild(ans);
+    if(seen[C.indexOf(c)]){ ans.hidden=false; btn.hidden=true; }
+    return card;
+  }
+
+  /* ---------- 小测 ---------- */
+  function quizItem(item, n, onDone){
+    var box=el("div",{class:"qq"},[el("h3",{},[el("span",{text:String(n)}),document.createTextNode(item.q)])]);
+    var opts=[];
+    item.o.forEach(function(o,j){
+      var b=el("button",{class:"opt",type:"button"},[el("b",{text:"ABCD"[j]}),el("span",{text:o})]);
+      b.addEventListener("click",function(){
+        opts.forEach(function(x,k){ x.disabled=true; if(k===item.a) x.classList.add("right"); });
+        var ok=j===item.a; if(!ok) b.classList.add("wrong");
+        box.appendChild(el("div",{class:"expl"},[el("strong",{text:ok?"答对了。":"再想想。"}),document.createTextNode(item.x)]));
+        if(onDone) onDone(ok);
+      });
+      opts.push(b); box.appendChild(b);
+    });
+    return box;
+  }
+  function quizEl(mid){
+    var m=mod(mid), wrap=el("div",{class:"quiz",style:"--accent:"+acc(m)});
+    wrap.appendChild(el("div",{class:"quiz-top"},[el("h2",{text:m.name+" · 小测"}),el("p",{text:"3 道题，选完马上看解析。"})]));
+    var answered=0, total=Q[mid].length;
+    Q[mid].forEach(function(it,i){ wrap.appendChild(quizItem(it,i+1,function(){
+      answered++;
+      if(answered===total){
+        wrap.appendChild(el("div",{class:"finish"},[el("strong",{text:"✓ 本模块已完成"}),el("span",{text:"看完解析后，点「完成，返回首页」。"})]));
+        markDone(mid); setChip(); setNext();
+      }
+    })); });
+    return wrap;
+  }
+
+  /* ---------- 渲染当前位置 ---------- */
+  function render(){
+    var f=FLOW[pos], m=mod(f.m), stage=$("stage"); if(window.HTQA) HTQA.open(m);
+    stage.innerHTML="";
+    setChip();
+    $("chip").style.background=acc(m);
+    var cards=[], ci=0;
+    FLOW.forEach(function(x,i){ if(x.m===f.m && x.t==="card"){ cards.push(i); if(i===pos) ci=cards.length; } });
+    var n=cards.length, step = f.t==="card" ? ci : n;
+    var hasQ=!!Q[f.m], totalSteps=n+(hasQ?1:0), cur = f.t==="card" ? ci : totalSteps;
+    var pct=Math.round(cur/totalSteps*100);
+    $("prog").style.width=pct+"%"; $("progbar").setAttribute("aria-valuenow",String(pct));
+    $("progbar").setAttribute("aria-label","本模块进度");
+    $("count").textContent = f.t==="card" ? (ci+" / "+n) : "小测";
+    if(f.t==="card"){
+      stage.appendChild(cardEl(C[f.i],false));
+      stage.appendChild(el("div",{class:"hint",text:"左右滑动切换卡片"}));
+    } else stage.appendChild(quizEl(f.m));
+    $("btn-prev").disabled = pos===0;
+    var nx=FLOW[pos+1];
+    setNext();
+    save(); window.scrollTo(0,0);
+  }
+  function setNext(){
+    var f=FLOW[pos], nx=FLOW[pos+1], last=!nx || nx.m!==f.m;
+    var willFinish = last && (done[f.m] || !Q[f.m]);
+    $("btn-next").textContent = willFinish ? "完成，返回首页" : (!nx ? "结业测验" : (nx.t==="quiz" ? "进入小测" : (f.t==="quiz" ? "下一模块" : "下一张")));
+  }
+  function updStart(){ $("btn-start").textContent = pos>0 ? "继续学习" : "开始学习"; }
+  function setChip(){
+    var f=FLOW[pos], m=mod(f.m);
+    $("chip").textContent=m.no+" "+m.name+(done[f.m]?"  ✓ 已完成":"");
+  }
+  function go(d){
+    if(!$("v-review").hidden || !$("v-home").hidden) return;
+    if(finalMode){ return; }
+    var n=pos+d;
+    /* 没有小测的模块：读完最后一张卡往前走即算完成 */
+    var leaving = d>0 && (!FLOW[n] || FLOW[n].m!==FLOW[pos].m);
+    if(leaving && !Q[FLOW[pos].m]) markDone(FLOW[pos].m);
+    if(leaving && done[FLOW[pos].m]){
+      if(FLOW[n]){ pos=n; save(); }
+      show("home"); updStart();
+      var hm=$("home-mods"); if(hm && hm.scrollIntoView) setTimeout(function(){ hm.parentNode.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+      return;
+    }
+    if(n>=FLOW.length){ show("final"); return; }
+    if(n<0) return;
+    pos=n; render();
+  }
+  $("btn-prev").addEventListener("click",function(){ if(finalMode){ finalMode=false; show("learn"); } else go(-1); });
+  $("btn-next").addEventListener("click",function(){ if(finalMode){ show("home"); finalMode=false; } else go(1); });
+  var sx=0, sy=0;
+  $("stage").addEventListener("touchstart",function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  $("stage").addEventListener("touchend",function(e){
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.5) go(dx<0?1:-1);
+  },{passive:true});
+  document.addEventListener("keydown",function(e){
+    if($("v-learn").hidden || !$("drawer").hidden) return;
+    if(e.key==="ArrowRight") go(1); if(e.key==="ArrowLeft") go(-1);
+  });
+
+  /* ---------- 结业测验：从各模块小测中随机抽 10 题 ---------- */
+  var finalMode=false;
+  function renderFinal(){
+    finalMode=true;
+    var all=[]; for(var k in Q) Q[k].forEach(function(it){ all.push(it); });
+    for(var i=all.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=all[i]; all[i]=all[j]; all[j]=t; }
+    var pick=all.slice(0,10), done=0, right=0;
+    var stage=$("stage"); stage.innerHTML="";
+    $("chip").textContent="结业测验"; $("chip").style.background="var(--gold-deep)";
+    $("prog").style.width="100%"; $("count").textContent="10 题";
+    var wrap=el("div",{class:"quiz",style:"--accent:var(--gold-deep)"});
+    wrap.appendChild(el("div",{class:"quiz-top"},[el("h2",{text:"结业测验"}),el("p",{text:"从各模块随机抽 10 题，答完显示得分。8 题或以上为通过。"})]));
+    var result=el("div",{class:"score",hidden:""});
+    pick.forEach(function(it,i){
+      wrap.appendChild(quizItem(it,i+1,function(ok){
+        done++; if(ok) right++;
+        if(done===pick.length){
+          result.innerHTML="";
+          result.appendChild(el("p",{text:"你的得分"}));
+          result.appendChild(el("strong",{text:right+" / 10"}));
+          result.appendChild(el("p",{text: right>=8 ? "通过。可以开始在导师陪同下见客户。" : "未达 8 题。建议回到目录，重温答错题目所在的模块。"}));
+          if(window.HTQA) HTQA.log("exam",null,right,pick.length); result.hidden=false; result.scrollIntoView({behavior:"smooth",block:"center"});
+        }
+      }));
+    });
+    wrap.appendChild(result);
+    stage.appendChild(wrap);
+    $("btn-prev").disabled=false; $("btn-prev").textContent="返回学习";
+    $("btn-next").textContent="回到首页";
+    window.scrollTo(0,0);
+  }
+  var _render=render; render=function(){ finalMode=false; $("btn-prev").textContent="上一张"; _render(); };
+
+  /* ---------- 目录 ---------- */
+  function closeDrawer(){ $("drawer").hidden=true; $("btn-menu").focus(); }
+  $("btn-menu").addEventListener("click",function(){ $("drawer").hidden=false; $("btn-close").focus(); });
+  $("btn-close").addEventListener("click",closeDrawer);
+  $("drawer").addEventListener("click",function(e){ if(e.target===$("drawer")) closeDrawer(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("drawer").hidden) closeDrawer(); });
+
+  /* ---------- 审阅模式 ---------- */
+  var reviewBuilt=false;
+  function renderReview(){
+    if(reviewBuilt) return; reviewBuilt=true;
+    var r=$("review");
+    r.appendChild(el("div",{class:"rv-head"},[
+      el("h1",{text:"全部问答与答案"}),
+      el("p",{text:"供审阅和修改用：所有答案已展开，小测正确答案以绿色标出。点右上角「复制全文」可复制文字稿。"})
+    ]));
+    M.forEach(function(m){
+      var sec=el("section",{class:"rv-mod"},[el("h2",{},[el("span",{class:"no",style:"background:"+acc(m),text:m.no}),document.createTextNode(m.name)])]);
+      C.forEach(function(c){ if(c.m===m.id){ var ce=cardEl(c,true); ce.classList.add("rv-card"); sec.appendChild(ce); } });
+      if(Q[m.id]){
+        var ol=el("ol");
+        Q[m.id].forEach(function(it){
+          ol.appendChild(el("li",{},[document.createTextNode(it.q+" "),el("span",{class:"ok",text:"答案："+"ABCD"[it.a]+". "+it.o[it.a]})]));
+        });
+        sec.appendChild(el("div",{class:"rv-quiz"},[el("strong",{text:"小测"}),ol]));
+      }
+      r.appendChild(sec);
+    });
+  }
+  function plainText(){
+    var out=["新人销售流程 · 问答特训（文字稿）",""];
+    M.forEach(function(m){
+      out.push("【"+m.no+" "+m.name+"】");
+      C.forEach(function(c,i){ if(c.m!==m.id) return;
+        out.push("","Q："+c.q,"A："+c.a);
+        if(c.k) out.push("要点："+c.k.join(" / "));
+        if(c.e) out.push(P[c.eg]+"：\n"+c.e);
+        if(c.t) out.push("踩坑提醒："+c.t);
+      });
+      if(Q[m.id]){ out.push("","小测："); Q[m.id].forEach(function(it,i){ out.push((i+1)+". "+it.q+"  "+it.o.map(function(o,j){return "ABCD"[j]+"."+o;}).join("  ")+"  答案："+"ABCD"[it.a]); }); }
+      out.push("");
+    });
+    return out.join("\n");
+  }
+  function toast(t){ var x=$("toast"); x.textContent=t; x.hidden=false; setTimeout(function(){ x.hidden=true; },2200); }
+  $("btn-copy").addEventListener("click",function(){
+    var t=plainText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){ toast("已复制全文"); },function(){ toast("复制失败，请在页面上长按选取文字"); });
+    } else toast("此浏览器不支持复制，请长按选取文字");
+  });
+
+  /* 启动 */
+  function route(){ if(location.hash==="#review") show("review"); }
+  window.addEventListener("hashchange",route);
+  route();
+})();
+</script>
+</body>
+</html>
