@@ -58,6 +58,7 @@ h1 em{font-style:normal;color:var(--gold-deep)}
 .vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(90,46,18,.2)}
 video{width:100%;height:100%;display:block;background:#000}
 .hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.spd{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:13px;color:var(--muted)}.spd button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--brown);cursor:pointer}.spd button.on{background:var(--brown);color:#FCE9C8;border-color:var(--brown)}
 #quiz{display:none;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
 #quiz h2{margin:0 0 4px;font-family:var(--display);font-size:20px;color:var(--brown)}
 #qnote{margin:0 0 10px;font-size:13px;color:var(--muted)}#qnote.warn{color:var(--red);font-weight:700}
@@ -82,6 +83,7 @@ video{width:100%;height:100%;display:block;background:#000}
  <section id="player">
   <div class="top"><button id="bback" type="button">‹ 目录</button><div class="ct" id="ct"></div></div>
   <div class="vbox"><video id="v" controls playsinline preload="metadata"></video></div>
+  <div class="spd" id="spd">播放速度 <button type="button" data-r="1">1x</button><button type="button" data-r="1.25">1.25x</button><button type="button" data-r="1.5">1.5x</button></div>
   <p class="hint">看满本__UNIT__约 80% 才算完成。看完会出现课后小测。</p>
   <div id="quiz"><h2>课后小测</h2><p id="qnote"></p><div id="qlist"></div><div id="score"></div>
    <div class="row"><button class="btn ghost" id="qmenu" type="button">回到目录</button><button class="btn" id="qnext" type="button">下一__UNIT__ ›</button></div></div>
@@ -93,10 +95,15 @@ var EP=__EPS__, QZ=__QUIZ__, UNIT="__UNIT__", KEY="ht-__SLUG__";
 function $(i){return document.getElementById(i);}
 function mod(i){return window.MODULES[i];}
 function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
-var prog={done:{},w:{},t:{},cur:0};
+var prog={done:{},w:{},t:{},cur:0,rate:1.25};
 try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) prog=Object.assign(prog,s);}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(prog));}catch(e){}}
 var v=$("v"), cur=-1;
+function rate(r){ prog.rate=r; v.defaultPlaybackRate=r; v.playbackRate=r;
+  [].forEach.call($("spd").querySelectorAll("button"),function(b){ b.className= (+b.getAttribute("data-r")===r)?"on":""; }); save(); }
+[].forEach.call(document.querySelectorAll("#spd button"),function(b){ b.addEventListener("click",function(){ rate(+b.getAttribute("data-r")); }); });
+v.addEventListener("loadedmetadata",function(){ v.playbackRate=prog.rate||1.25; });
+v.addEventListener("play",function(){ if(v.playbackRate!==(prog.rate||1.25)) v.playbackRate=prog.rate||1.25; });
 function list(){
   var L=$("list"); L.innerHTML="";
   EP.forEach(function(e,i){
@@ -164,6 +171,7 @@ $("bback").addEventListener("click",function(){v.pause();save();list();show("hom
 $("qmenu").addEventListener("click",function(){list();show("home");});
 $("qnext").addEventListener("click",function(){open(cur+1);});
 window.addEventListener("pagehide",function(){save();});
+rate(prog.rate||1.25);
 list();
 })();
 </script>
@@ -182,7 +190,7 @@ for key, c in COURSES.items():
             .replace('__QUIZ__', json.dumps(q['quiz'], ensure_ascii=False)))
     d = os.path.join(OUT, c['slug']); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
-    shutil.copy('/home/claude/salesvid/logo.png', d)
+    if os.path.exists('/home/claude/salesvid/logo.png'): shutil.copy('/home/claude/salesvid/logo.png', d)
     for i in range(len(eps)):
         src = '/home/claude/mp4c/%s/ep%d.mp4' % (key, i + 1)
         if os.path.exists(src): shutil.copy(src, d)
