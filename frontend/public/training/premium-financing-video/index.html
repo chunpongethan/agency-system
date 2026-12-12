@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>保费融资 · 视频课</title>
+<style>
+:root{--bg:#F8EEDD;--paper:#FFFBF3;--ink:#3B220F;--muted:#7A5A3C;--line:#EAD7B5;--brown:#5A2E12;--gold:#C9862E;--gold-deep:#A86A1C;--green:#2F6B2A;--red:#A52A1F;
+--display:"Noto Serif SC","Songti SC","STSong",serif;--body:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-direction:column;gap:8px;padding:8px 4px 4px}
+header img{width:72px}
+.eyb{font-size:13px;letter-spacing:.3em;color:var(--gold-deep);font-weight:700}
+h1{margin:0;font-family:var(--display);font-size:clamp(28px,7vw,40px);line-height:1.2;color:var(--brown)}
+h1 em{font-style:normal;color:var(--gold-deep)}
+.desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7}
+.list{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.ep{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.ep:hover{border-color:var(--gold)}
+.ep.cur{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,134,46,.25)}
+.ep .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brown);color:#FCE9C8;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ep.done .n{background:var(--green)}
+.ep .t{flex:1;font-weight:700;font-size:15.5px;line-height:1.4}
+.ep .d{flex:none;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.ep .s{display:block;font-weight:500;font-size:12px;color:var(--green);margin-top:2px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:var(--brown);color:#FCE9C8;text-align:center;text-decoration:none}
+.btn.ghost{background:var(--paper);color:var(--brown);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.htqa-who{margin:12px 2px 0;font-size:13px;color:var(--muted)}.htqa-who button{margin-left:8px;border:0;background:none;color:var(--gold-deep);text-decoration:underline;font:inherit;cursor:pointer}
+.foot{margin-top:22px;font-size:12px;line-height:1.7;color:var(--muted)}
+#player{display:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;color:var(--brown);cursor:pointer}
+.top .ct{flex:1;font-weight:800;color:var(--brown);font-size:15.5px;line-height:1.35}
+.vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(90,46,18,.2)}
+video{width:100%;height:100%;display:block;background:#000}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+#quiz{display:none;margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+#quiz h2{margin:0 0 4px;font-family:var(--display);font-size:20px;color:var(--brown)}
+#qnote{margin:0 0 10px;font-size:13px;color:var(--muted)}#qnote.warn{color:var(--red);font-weight:700}
+.q{margin:14px 0 6px;font-weight:700;line-height:1.6}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;line-height:1.5;color:inherit;cursor:pointer}
+.o.ok{border-color:var(--green);background:#EEF5E8}.o.bad{border-color:var(--red);background:#FBECE8}.o:disabled{cursor:default}
+.x{font-size:13.5px;line-height:1.65;color:var(--muted);padding:4px 2px 0}.x b{color:var(--ink)}
+#score{display:none;margin:16px 0 12px;font-weight:800;color:var(--brown);font-size:16px}
+</style>
+<script>window.MODULES=[{"id": "ch1", "name": "第1集 · 概念与条款"}, {"id": "ch2", "name": "第2集 · 首日价值与案例"}, {"id": "ch3", "name": "第3集 · 压力测试、流程与风险"}];</script>
+<script src="../tracker.js"></script>
+</head><body>
+<div class="wrap">
+ <section id="home">
+  <header><img src="logo.png" alt="Heritree 承瑞"><div class="eyb">承瑞商学院 · 视频课</div><h1>保费<em>融资</em></h1><p class="desc">用银行的钱，放大分红保单的回报。3 集视频，约 12 分钟；每集看完有 5 道课后小测。</p></header>
+  <div class="list" id="list"></div>
+  <button class="btn" id="bstart" type="button">开始观看</button>
+  <div id="htqa-anchor"></div>
+  <div class="links"><a class="btn ghost" href="https://app.heritree.hk/training/hk-participating-insurance-qa.html">分红险问答特训</a><a class="btn ghost" href="https://app.heritree.hk/training/hk-par-101-video/">香港分红险 101</a></div>
+  <p class="foot">*仅供承瑞内部顾问培训使用，请勿转发客户。视频中的案例数字为示意，利率、价值及条款以保险公司、银行的正式文件为准。</p>
+ </section>
+ <section id="player">
+  <div class="top"><button id="bback" type="button">‹ 目录</button><div class="ct" id="ct"></div></div>
+  <div class="vbox"><video id="v" controls playsinline preload="metadata"></video></div>
+  <p class="hint">看满本集约 80% 才算完成。看完会出现课后小测。</p>
+  <div id="quiz"><h2>课后小测</h2><p id="qnote"></p><div id="qlist"></div><div id="score"></div>
+   <div class="row"><button class="btn ghost" id="qmenu" type="button">回到目录</button><button class="btn" id="qnext" type="button">下一集 ›</button></div></div>
+ </section>
+</div>
+<script>
+(function(){
+var EP=[{"t": "概念与条款", "d": 263.8}, {"t": "首日价值与案例", "d": 186.9}, {"t": "压力测试、流程与风险", "d": 287.0}], QZ={"1": [{"q": "以下哪一项最贴切地描述保费融资？", "o": ["像信用卡分期付款", "像为保单做按揭", "像把存款转为定期", "像把物业出租收租"], "a": 1, "x": "客户付一小部分，其余由银行借出，就像买楼付首期、做按揭。"}, {"q": "在保费融资中，银行贷款的抵押品是什么？", "o": ["客户名下的物业", "客户的银行存款", "这张保单本身", "不需要任何抵押"], "a": 2, "x": "抵押品就是这张保单本身，保单生效后转让给银行作抵押。"}, {"q": "一张基本金额 100 万美元、有 7% 折扣的保单（实付 93 万），做保费融资时客户第一天约需支付多少（包括自付部分和手续费）？", "o": ["约 93 万美元", "约 80.6 万美元", "约 3 万美元", "约 13.56 万美元"], "a": 3, "x": "银行借约 80.6 万，客户自付约 12.3 万，加手续费约 1.2 万，合共约 13.56 万美元。"}, {"q": "本例按 P 计息的方案是「P 减 1.5 厘」。以 P 为 5.25% 计，贷款利率是多少？", "o": ["3.75%", "3.15%", "3.91%", "5.25%"], "a": 0, "x": "5.25% − 1.5% = 3.75%，每年利息约 3 万美元。"}, {"q": "另一方案按「H 加 1.2 厘」计息，并以「P 减 2.1 厘」封顶，两者取较低者。若一个月 HIBOR 为 2.71%、P 为 5.25%，实际利率是多少？", "o": ["3.91%", "3.75%", "3.15%", "2.71%"], "a": 2, "x": "H + 1.2% = 3.91%，封顶 P − 2.1% = 3.15%，取较低者，封顶已生效。"}], "2": [{"q": "银行决定可以借多少钱，主要看保单的哪一项？", "o": ["保单基本金额", "首日退保价值", "第 10 年预期退保价值", "客户的年收入"], "a": 1, "x": "银行只认第一天就能取回的钱，即首日退保价值。"}, {"q": "可借额的计算公式是？", "o": ["保单基本金额 × LTV", "实付保费 − 首日退保价值", "首日退保价值 × LTV", "客户流动资产 × LTV"], "a": 2, "x": "可借额 = 首日退保价值 × LTV；LTV 越高，可借越多。"}, {"q": "本例首日退保价值约 85 万美元，LTV 为 95%，银行约可借多少？", "o": ["约 80.6 万美元", "约 85 万美元", "约 88.4 万美元", "约 93 万美元"], "a": 0, "x": "85 万 × 95% ≈ 80.6 万美元。"}, {"q": "审批时银行要看客户近一个月的流动资产证明。以下哪一组认可比例正确？", "o": ["存款 90% · 固定收益 85% · 股票基金 80%", "存款 100% · 固定收益 100% · 股票基金 50%", "存款 100% · 固定收益 85% · 股票基金 90%", "存款 100% · 固定收益 90% · 股票基金 85%"], "a": 3, "x": "存款全数认可，固定收益计九成，股票和基金计八成半。"}, {"q": "如果红利达到预期，第 10 年末退保，扣除贷款和所有利息后，净利润约为多少？", "o": ["约 13.6 万美元", "约 22 万美元", "约 41.5 万美元", "约 93 万美元"], "a": 2, "x": "预期净利润：第 7 年约 13.6 万、第 8 年约 22 万、第 9 年约 32 万、第 10 年约 41.5 万；持有越久，回报越高，预期红利非保证。"}], "3": [{"q": "以第 8 年末退保计，贷款利率由 3.75% 升至 4.75%，预期年化收益率约由 20.3% 降至多少？", "o": ["约 17.5%", "约 8.4%", "约 14.4%", "约 2.5%"], "a": 2, "x": "利率升一厘到 4.75%，净利润约 15.6 万，年化收益率约 14.4%。"}, {"q": "利率大约升到多少，预期情景就会打和？", "o": ["约 5.75%", "约 6.75%", "约 9%", "约 7.2%"], "a": 3, "x": "利率升到约 7.2%，预期情景打和；6.75% 时净利润只剩约 2.7 万。"}, {"q": "按现时利率 3.75%，分红实现率要跌到约多少以下才会亏本？", "o": ["约 52%", "约 80%", "约 70%", "约 30%"], "a": 0, "x": "按现时利率，实现率跌到约 52% 以下才会亏本；利率升到 5.75% 时，实现率约 80% 就打和。"}, {"q": "为什么按 H 计息的贷款需要封顶？", "o": ["H 一定比 P 高", "H 的波动比 P 大得多", "银行规定所有贷款都要封顶", "封顶可以保证客户赚钱"], "a": 1, "x": "按 P 计息利率变化相对温和；按 H 计息波动大得多，所以才需要封顶。"}, {"q": "关于红利风险，以下哪一句正确？", "o": ["预期红利由保险公司保证派发", "做了保费融资，红利就不会变动", "只要利率不升，就没有红利风险", "预期红利是非保证的，实现率不及预期，回报会下降"], "a": 3, "x": "预期红利非保证，实现率不及预期，回报会下降；利率不变也不能消除这项风险。"}]}, UNIT="集", KEY="ht-premium-financing-video";
+function $(i){return document.getElementById(i);}
+function mod(i){return window.MODULES[i];}
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+var prog={done:{},w:{},t:{},cur:0};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) prog=Object.assign(prog,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(prog));}catch(e){}}
+var v=$("v"), cur=-1;
+function list(){
+  var L=$("list"); L.innerHTML="";
+  EP.forEach(function(e,i){
+    var b=document.createElement("button"); b.type="button";
+    b.className="ep"+(prog.done[i+1]?" done":"")+(i===prog.cur?" cur":"");
+    b.innerHTML='<span class="n">'+(prog.done[i+1]?"✓":(i+1))+'</span><span class="t">第'+(i+1)+UNIT+' · '+e.t+(prog.done[i+1]?'<span class="s">已完成</span>':'')+'</span><span class="d">'+fmt(e.d)+'</span>';
+    b.addEventListener("click",function(){open(i);});
+    L.appendChild(b);
+  });
+  var any=Object.keys(prog.done).length;
+  $("bstart").textContent= any? (any>=EP.length?"重新观看":"继续观看 · 第"+(prog.cur+1)+UNIT) : "开始观看";
+}
+function show(id){$("home").style.display=id==="home"?"block":"none";$("player").style.display=id==="player"?"block":"none";window.scrollTo(0,0);}
+var lastT=null;
+function open(i){
+  cur=i; prog.cur=i; save();
+  $("ct").textContent="第"+(i+1)+UNIT+" · "+EP[i].t;
+  $("quiz").style.display="none"; $("score").style.display="none";
+  v.src="ep"+(i+1)+".mp4"; lastT=null;
+  var t=prog.t[i+1]||0; if(t>5 && t<EP[i].d-10){ v.addEventListener("loadedmetadata",function f(){v.removeEventListener("loadedmetadata",f);try{v.currentTime=t;}catch(e){}}); }
+  show("player");
+  if(window.HTQA) HTQA.open(mod(i));
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+}
+v.addEventListener("timeupdate",function(){
+  if(cur<0) return; var t=v.currentTime;
+  if(!v.paused && !v.seeking && lastT!==null){ var d=t-lastT; if(d>0 && d<1.5){ prog.w[cur+1]=(prog.w[cur+1]||0)+d; } }
+  lastT=t; prog.t[cur+1]=t;
+});
+v.addEventListener("seeking",function(){lastT=null;});
+v.addEventListener("pause",save);
+v.addEventListener("ended",function(){
+  var n=cur+1, full=(prog.w[n]||0)>=0.8*(v.duration||EP[cur].d);
+  if(full){ prog.done[n]=true; if(window.HTQA) HTQA.log("finish",mod(cur)); }
+  prog.w[n]=0; prog.t[n]=0; save(); quiz(full);
+});
+function quiz(full){
+  var n=cur+1, qs=QZ[n]||[], ql=$("qlist"), right=0, ans=0;
+  $("qnote").textContent= full ? "共 "+qs.length+" 题，选一个答案即可看到解析。" : "未完整观看，本"+UNIT+"暂不计完成。仍可做小测。";
+  $("qnote").className= full ? "" : "warn";
+  ql.innerHTML=""; $("score").style.display="none";
+  qs.forEach(function(it,qi){
+    var box=document.createElement("div");
+    var q=document.createElement("div"); q.className="q"; q.textContent=(qi+1)+". "+it.q; box.appendChild(q);
+    var bs=[];
+    it.o.forEach(function(o,oi){
+      var b=document.createElement("button"); b.type="button"; b.className="o"; b.textContent="ABCD"[oi]+". "+o;
+      b.addEventListener("click",function(){
+        bs.forEach(function(x,xi){x.disabled=true; if(xi===it.a) x.classList.add("ok");});
+        if(oi!==it.a) b.classList.add("bad"); else right++;
+        ans++;
+        var x=document.createElement("div"); x.className="x"; x.innerHTML="<b>"+(oi===it.a?"答对了。":"正确答案："+"ABCD"[it.a]+"。")+"</b>"; x.appendChild(document.createTextNode(it.x)); box.appendChild(x);
+        if(ans===qs.length){ $("score").textContent="本"+UNIT+"小测："+right+" / "+qs.length+(right/qs.length>=0.8?" · 达标":" · 未达 80%，建议重看"); $("score").style.display="block"; if(window.HTQA) HTQA.log("quiz",mod(cur),right,qs.length); }
+      });
+      bs.push(b); box.appendChild(b);
+    });
+    ql.appendChild(box);
+  });
+  $("qnext").style.display= cur<EP.length-1 ? "block" : "none";
+  $("quiz").style.display="block";
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("bstart").addEventListener("click",function(){open(prog.cur||0);});
+$("bback").addEventListener("click",function(){v.pause();save();list();show("home");});
+$("qmenu").addEventListener("click",function(){list();show("home");});
+$("qnext").addEventListener("click",function(){open(cur+1);});
+window.addEventListener("pagehide",function(){save();});
+list();
+})();
+</script>
+</body></html>
