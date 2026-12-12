@@ -8,6 +8,16 @@
    Pages call these through hooks added by scripts/publish_training_page.py (問答特訓)
    and scripts/publish_training_video.py (视频课, folder pages: /training/<slug>/). */
 (function () {
+  /* 培训密码（gate.js，与本文件同目录） */
+  try {
+    var me = document.currentScript;
+    if (me && me.src && !window.__htGate) {
+      var g = document.createElement("script"); g.src = me.src.replace(/tracker\.js(\?.*)?$/, "gate.js");
+      (document.head || document.documentElement).appendChild(g);
+    }
+  } catch (e) {}
+})();
+(function () {
   var NAME_KEY = "ht-qa-name", ID_KEY = "ht-qa-visitor";
 
   function api() {
