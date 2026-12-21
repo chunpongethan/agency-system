@@ -17,7 +17,7 @@ COURSES = {
   'pa': dict(slug='property-activation-video', unit='集', title='私行房产<em>收益方案</em>', ptitle='私行房产收益方案 · 视频课',
     desc='活化闲置房产，配置收息资产，产生每年现金流。6 集视频，约 30 分钟；每集看完有 5 道课后小测。',
     eps=[('Why · 客户故事', 226.2), ('How · 三步方案', 296.9), ('What · 债券基础', 390.0), ('选发行人与价格', 330.0), ('融资工具', 287.1), ('实证与风险', 267.5)],
-    links=[('私行房产问答特训', B + 'private-bank-property-qa.html'), ('私行房产 H5 视频课', B + 'private-bank-property-video/')]),
+    links=[('私行房产问答特训', B + 'private-bank-property-qa.html'), ('详细学习笔记', B + 'property-notes.html'), ('私行房产 H5 视频课', B + 'private-bank-property-video/')]),
 }
 
 TPL = r'''<!DOCTYPE html>
