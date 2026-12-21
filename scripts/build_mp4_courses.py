@@ -9,7 +9,7 @@ COURSES = {
   'par101': dict(slug='hk-par-101-video', unit='章', title='香港分红险 <em>101</em>', ptitle='香港分红险 101 · 视频课',
     desc='从产品结构到提取设计，一套读懂储蓄分红险。4 章视频，约 28 分钟；每章看完有 5 道课后小测。',
     eps=[('产品与运作', 467.6), ('回报与实现率', 427.3), ('独有功能', 300.7), ('复利与提取', 460.2)],
-    links=[('分红险问答特训', B + 'hk-participating-insurance-qa.html'), ('分红险 H5 视频课', B + 'hk-participating-insurance-video/')]),
+    links=[('分红险问答特训', B + 'hk-participating-insurance-qa.html'), ('详细学习笔记', B + 'par-notes.html'), ('分红险 H5 视频课', B + 'hk-participating-insurance-video/')]),
   'pf': dict(slug='premium-financing-video', unit='集', title='保费<em>融资</em>', ptitle='保费融资 · 视频课',
     desc='用银行的钱，放大分红保单的回报。3 集视频，约 12 分钟；每集看完有 5 道课后小测。',
     eps=[('概念与条款', 263.8), ('首日价值与案例', 186.9), ('压力测试、流程与风险', 287.0)],
